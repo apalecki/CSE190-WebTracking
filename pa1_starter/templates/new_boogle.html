@@ -34,8 +34,6 @@
   </form>
   <div class="ad">
     <small>Advertisement</small>
-    <!-- sandbox with no allow-same-origin and no allow-scripts: whatever the
-         winning DSP sent is shown, but it cannot run code or read this page. -->
     <iframe data-testid="ad" src="/ad" width="300" height="250" title="Advertisement"
             sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
   </div>
@@ -43,7 +41,6 @@
   <ul id="history" data-testid="history"></ul>
 </main>
 <script>
-// Ask the server what this browser has searched for, via cookie lookup. 
 fetch("/api/history", { credentials: "same-origin" })
   .then(function (response) { return response.json(); })
   .then(function (data) {
@@ -51,8 +48,6 @@ fetch("/api/history", { credentials: "same-origin" })
     (data.searches || []).forEach(function (search) {
       var item = document.createElement("li");
       item.dataset.testid = "history-item";
-      // textContent, never innerHTML: whatever was typed is shown as text,
-      // never parsed as markup.
       item.textContent = search.query;
       list.appendChild(item);
     });

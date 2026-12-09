@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "PA3 Ad Blocker",
+  "description": "PA3: Manifest V3 Ad Blocker",
+  "version": "1.0",
+  "background": {"service_worker": "background.js"},
+  "permissions": ["declarativeNetRequest", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {"matches": ["http://*/*", "https://*/*"], "js": ["content_script_isolated.js"], "run_at": "document_start"},
+    {"matches": ["http://*/*", "https://*/*"], "js": ["content_script_main.js"], "run_at": "document_start", "world": "MAIN"}
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["surrogates/*", "rules/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

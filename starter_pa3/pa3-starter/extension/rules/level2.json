@@ -1,0 +1,117 @@
+{
+ "cosmetic": {
+  "byHost": {
+   "blog.news.test": [
+    ".inline-promo"
+   ],
+   "news.test": [
+    ".ad-slot",
+    ".inline-promo",
+    ".promoted-story"
+   ]
+  },
+  "exceptionsByHost": {},
+  "generic": [
+   ".adsbox",
+   ".sponsored-unit",
+   "div[id^=\"ad-container-\"]"
+  ]
+ },
+ "network": [
+  {
+   "action": {
+    "type": "block"
+   },
+   "condition": {
+    "resourceTypes": [
+     "script"
+    ],
+    "urlFilter": "/pagead/*"
+   },
+   "id": 200001,
+   "priority": 1
+  },
+  {
+   "action": {
+    "type": "block"
+   },
+   "condition": {
+    "urlFilter": "||news.test/static/ads/"
+   },
+   "id": 200002,
+   "priority": 1
+  },
+  {
+   "action": {
+    "type": "block"
+   },
+   "condition": {
+    "domainType": "thirdParty",
+    "resourceTypes": [
+     "image"
+    ],
+    "urlFilter": "/banner_*_ad."
+   },
+   "id": 200003,
+   "priority": 1
+  },
+  {
+   "action": {
+    "type": "block"
+   },
+   "condition": {
+    "resourceTypes": [
+     "sub_frame"
+    ],
+    "urlFilter": "/adframe/*"
+   },
+   "id": 200004,
+   "priority": 1
+  },
+  {
+   "action": {
+    "type": "block"
+   },
+   "condition": {
+    "initiatorDomains": [
+     "news.test"
+    ],
+    "resourceTypes": [
+     "xmlhttprequest"
+    ],
+    "urlFilter": "||news.test/sponsored/*"
+   },
+   "id": 200005,
+   "priority": 1
+  },
+  {
+   "action": {
+    "type": "block"
+   },
+   "condition": {
+    "domainType": "firstParty",
+    "resourceTypes": [
+     "script"
+    ],
+    "urlFilter": "/ad_loader."
+   },
+   "id": 200006,
+   "priority": 1
+  },
+  {
+   "action": {
+    "type": "allow"
+   },
+   "condition": {
+    "resourceTypes": [
+     "script"
+    ],
+    "urlFilter": "||news.test/pagead/consent.js"
+   },
+   "id": 200007,
+   "priority": 3
+  }
+ ],
+ "scriptlets": [],
+ "source": "level2.txt"
+}

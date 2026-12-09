@@ -32,7 +32,6 @@
   <ul id="history" data-testid="history"></ul>
 </main>
 <script>
-// Ask the server what this browser has searched for, via cookie lookup. 
 fetch("/api/history", { credentials: "same-origin" })
   .then(function (response) { return response.json(); })
   .then(function (data) {
@@ -40,8 +39,6 @@ fetch("/api/history", { credentials: "same-origin" })
     (data.searches || []).forEach(function (search) {
       var item = document.createElement("li");
       item.dataset.testid = "history-item";
-      // textContent, never innerHTML: whatever was typed is shown as text,
-      // never parsed as markup.
       item.textContent = search.query;
       list.appendChild(item);
     });

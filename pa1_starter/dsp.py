@@ -1,40 +1,22 @@
-"""A DSP you can run locally and test when working on your SSP! 
-
-    pip install flask
-    python dsp.py           # http://localhost:9000 (or: python dsp.py 9001)
-
-The rtb URL when running your SSP should be http://localhost:9000. This
-file implements two routes:
-
-    POST /<dsp>/bid          any name works for <dsp>. The DSP places one bid at 2.00 on
-                             imp[0], and 204 (no bid) if your bidfloor is above
-                             it.
-    GET  /bill/<bid>?price=  receives the billing notice and returns 204.
-
-This DSP prints every request and billing notice it receives. All bids are
-ties, so your winner logic determines who wins.
-"""
-
 import json
 import sys
 import uuid
 
 from flask import Flask, request
 
-PRICE = 2.00                            # what every bid offers, CPM in USD
-BILLED = {}                             # bid id -> times billed
+PRICE = 2.00
+BILLED = {}
 CRID = "cr-%s" % uuid.uuid4().hex[:10]
 AD = ('<div data-boogle-ad data-dsp="testing" data-crid="%s" data-bid="%s" style="'
       'box-sizing:border-box;width:300px;height:250px;padding:24px;color:#fff;'
       'background:#5f6368;font:600 22px system-ui,sans-serif">Test ad</div>')
 
 app = Flask(__name__)
-app.json.sort_keys = False              # keep keys in OpenRTB's order
+app.json.sort_keys = False
 
 
 @app.post("/<dsp>/bid", strict_slashes=False)
 def bid(dsp):
-    """One bid request: a bid, 204 (no bid), or 400 if we cannot bid at all."""
     try:
         bid_request = json.loads(request.get_data())
         imp = bid_request["imp"][0]
@@ -74,7 +56,6 @@ def bid(dsp):
 
 @app.get("/bill/<path:bid_id>")
 def bill(bid_id):
-    """One billing notice: always 204, with a warning printed if it looks wrong."""
     price = request.args.get("price", "")
     note = ""
     if bid_id not in BILLED:
@@ -91,6 +72,6 @@ def bill(bid_id):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 9000
-    sys.stdout.reconfigure(line_buffering=True)     # print each line as it happens
+    sys.stdout.reconfigure(line_buffering=True)
     print("Testing DSP at http://localhost:%d -- POST /<dsp>/bid, bidding %.2f" % (port, PRICE))
     app.run("localhost", port)

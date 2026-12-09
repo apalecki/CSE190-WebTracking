@@ -1,0 +1,205 @@
+{
+ "cosmetic": {
+  "byHost": {},
+  "exceptionsByHost": {
+   "news.test": [
+    ".adsbox"
+   ]
+  },
+  "generic": []
+ },
+ "network": [
+  {
+   "action": {
+    "redirect": {
+     "extensionPath": "/surrogates/ads-surrogate.js"
+    },
+    "type": "redirect"
+   },
+   "condition": {
+    "resourceTypes": [
+     "script"
+    ],
+    "urlFilter": "||news.test/ads.js"
+   },
+   "id": 300001,
+   "priority": 2
+  },
+  {
+   "action": {
+    "redirect": {
+     "extensionPath": "/surrogates/adq-shim.js"
+    },
+    "type": "redirect"
+   },
+   "condition": {
+    "resourceTypes": [
+     "script"
+    ],
+    "urlFilter": "||adnet.test/adq.js"
+   },
+   "id": 300002,
+   "priority": 2
+  },
+  {
+   "action": {
+    "redirect": {
+     "extensionPath": "/surrogates/noop.js"
+    },
+    "type": "redirect"
+   },
+   "condition": {
+    "resourceTypes": [
+     "script"
+    ],
+    "urlFilter": "||adnet.test/loader.js"
+   },
+   "id": 300003,
+   "priority": 2
+  },
+  {
+   "action": {
+    "redirect": {
+     "extensionPath": "/surrogates/noop.html"
+    },
+    "type": "redirect"
+   },
+   "condition": {
+    "resourceTypes": [
+     "sub_frame"
+    ],
+    "urlFilter": "||adserve.test/frame.html"
+   },
+   "id": 300004,
+   "priority": 2
+  },
+  {
+   "action": {
+    "redirect": {
+     "extensionPath": "/surrogates/1x1.gif"
+    },
+    "type": "redirect"
+   },
+   "condition": {
+    "resourceTypes": [
+     "image"
+    ],
+    "urlFilter": "||pixel.test/check.gif"
+   },
+   "id": 300005,
+   "priority": 2
+  }
+ ],
+ "scriptlets": [
+  {
+   "args": [
+    "checkAdBlock",
+    "noopFalse"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "set-constant"
+  },
+  {
+   "args": [
+    "adsAllowed",
+    "noopTrue"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "set-constant"
+  },
+  {
+   "args": [
+    "showAdblockWall",
+    "noopFunc"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "set-constant"
+  },
+  {
+   "args": [
+    "adsReady",
+    "true"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "set-constant"
+  },
+  {
+   "args": [
+    "adblockState.detected",
+    "false"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "set-constant"
+  },
+  {
+   "args": [
+    "abWarning",
+    "null"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "set-constant"
+  },
+  {
+   "args": [
+    "blockerInfo",
+    "undefined"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "set-constant"
+  },
+  {
+   "args": [
+    "adStats.blockedCount",
+    "0"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "set-constant"
+  },
+  {
+   "args": [
+    "adSlotsFilled",
+    "1"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "set-constant"
+  },
+  {
+   "args": [
+    "abReason",
+    "emptyStr"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "set-constant"
+  },
+  {
+   "args": [
+    "__abDetect"
+   ],
+   "hosts": [
+    "news.test"
+   ],
+   "name": "abort-on-property-read"
+  }
+ ],
+ "source": "level3.txt"
+}

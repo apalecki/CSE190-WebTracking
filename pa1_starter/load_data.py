@@ -1,19 +1,9 @@
-"""Loads the Part 3 data.
-
-Put the downloads into a data/ directory next to this file, then run:
-
-    python load_data.py
-
-Needs pandas (pip install pandas).
-"""
-
 from pathlib import Path
 
 import pandas as pd
 
 DATA = Path(__file__).resolve().parent / "data"
 
-# Nine predictive values. 
 ATTRIBUTES = [
     "gender", "age", "education", "household_income", "industry",
     "employment_status", "employer_size", "home_ownership", "parental_status",

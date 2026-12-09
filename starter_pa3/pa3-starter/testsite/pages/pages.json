@@ -1,0 +1,20 @@
+{
+ "pages": [
+  {
+   "level": 1,
+   "url": "http://news.test/level1/"
+  },
+  {
+   "level": 2,
+   "url": "http://news.test/level2_aliens/"
+  },
+  {
+   "level": 2,
+   "url": "http://news.test/level2_nibbles/"
+  },
+  {
+   "level": 3,
+   "url": "http://news.test/level3/"
+  }
+ ]
+}

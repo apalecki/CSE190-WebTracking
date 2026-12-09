@@ -160,10 +160,6 @@ def dump():
     return {"clients": clients}
 
 
-# ---------------------------------------------------------------------------
-# Supply-side platform
-# ---------------------------------------------------------------------------
-
 RTB_URL = os.environ.get("RTB_URL", "https://webtracking.sysnet.ucsd.edu/pa1/rtb/").rstrip("/")
 DSPS = ["steady", "niche", "shady", "glitch"]
 IMP_ID = "1"
@@ -171,11 +167,8 @@ AD_W, AD_H = 300, 250
 BID_FLOOR = float(os.environ.get("BID_FLOOR", "0.50"))
 TMAX_MS = 250
 
-# Only claim a segment when the model is at least this confident in it.
 CONFIDENCE = float(os.environ.get("SEGMENT_CONFIDENCE", "0.7"))
 
-# Block an advertiser domain / creative once it has drawn at least
-# BLOCK_MIN_COMPLAINTS complaints and complaints make up BLOCK_RATE of its wins.
 BLOCK_MIN_COMPLAINTS = 2
 BLOCK_RATE = 0.2
 
@@ -186,15 +179,12 @@ SEGMENTS = {
 MODELS = load_serving_models()
 POOL = ThreadPoolExecutor(max_workers=32)
 
-# One keep-alive session shared by all threads (urllib3's pool is thread-safe),
-# so DSP calls reuse warm connections instead of paying a TLS handshake each.
 SESSION = requests.Session()
 SESSION.mount("https://", requests.adapters.HTTPAdapter(pool_connections=8, pool_maxsize=32))
 SESSION.mount("http://", requests.adapters.HTTPAdapter(pool_connections=8, pool_maxsize=32))
 
 
 def infer_segments(searches, ua):
-    """Segment ids for the attributes the Part 3 model is confident about."""
     if not searches:
         return []
     text = [user_text(searches, ua)]
@@ -210,7 +200,6 @@ def infer_segments(searches, ua):
 
 
 def blocklist(conn):
-    """Advertiser domains and creative ids whose complaints outweigh their wins."""
     def blocked(key_sql):
         rows = conn.execute(f"""
             SELECT k, count(DISTINCT a.auction_id), count(c.complaint_id)
@@ -225,7 +214,6 @@ def blocklist(conn):
 
 
 def ask_dsp(dsp, payload, deadline):
-    """POST one bid request; returns the parsed body, or None for no/late/bad bids."""
     try:
         resp = SESSION.post(
             f"{RTB_URL}/{dsp}/bid", data=payload, timeout=TMAX_MS / 1000,
@@ -246,7 +234,6 @@ def is_number(x):
 
 
 def valid_bids(response, blocked_domains, blocked_crids):
-    """Yield the bids in one DSP response that pass every filter."""
     if not isinstance(response, dict) or not isinstance(response.get("seatbid"), list):
         return
     if response.get("cur", "USD") != "USD":
@@ -316,7 +303,7 @@ def ad():
 
     bids = [b for f in done
             for b in valid_bids(f.result(), blocked_domains, blocked_crids)]
-    random.shuffle(bids)  # break ties fairly
+    random.shuffle(bids)
     bids.sort(key=lambda sb: sb[1]["price"], reverse=True)
 
     winner = None

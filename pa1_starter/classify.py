@@ -54,13 +54,10 @@ def make_pipeline():
 
 
 def train_serving_models():
-    """Fit one pipeline per attribute on train + dev and save them for the SSP."""
     users = pd.concat([load_users("train"), load_users("dev")], ignore_index=True)
     labels = pd.concat([load_labels("train"), load_labels("dev")]).set_index("client_id")
     text = extract_text(users)
 
-    # Every attribute sees the same text, so fit TF-IDF once and share it:
-    # the saved file and the server's memory hold a single vocabulary.
     tfidf = make_pipeline().named_steps["tfidf"]
     X = tfidf.fit_transform(text)
 
